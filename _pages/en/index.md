@@ -71,11 +71,7 @@ Throughout my career I've worked on high-impact projects:
 
 Learning, technical experiments and real-world experience on solar energy, Home Assistant and programming. The articles are written in Spanish.
 
-<div class="entries-list">
-  {% for post in site.posts limit: 4 %}
-    {% include archive-single.html type="list" %}
-  {% endfor %}
-</div>
+{% include recent-entries.html source="posts" limit=4 %}
 
 👉 [All articles (in Spanish) →](/blog/)
 

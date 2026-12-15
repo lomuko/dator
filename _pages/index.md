@@ -69,11 +69,7 @@ Durante mi carrera he trabajado en proyectos de alto impacto:
 
 Aprendizaje, pruebas técnicas y experiencias reales: energía solar, domótica con Home Assistant y programación.
 
-<div class="entries-list">
-  {% for post in site.posts limit: 4 %}
-    {% include archive-single.html type="list" %}
-  {% endfor %}
-</div>
+{% include recent-entries.html source="posts" limit=4 %}
 
 👉 [Ver todos los artículos →](/blog/)
 
@@ -81,12 +77,7 @@ Aprendizaje, pruebas técnicas y experiencias reales: energía solar, domótica 
 
 Cómo he montado mi porche solar de 5,28 kWp con baterías LiFePO₄ DIY en Cantabria, capítulo a capítulo, con [datos reales de producción](/solar-data/).
 
-<div class="entries-list">
-  {% assign capitulos = site.home-lab | where_exp: "d", "d.url != '/home-lab/'" | sort: "date" | reverse %}
-  {% for post in capitulos limit: 3 %}
-    {% include archive-single.html type="list" %}
-  {% endfor %}
-</div>
+{% include recent-entries.html source="home-lab" limit=3 %}
 
 👉 [Ver la serie completa →](/home-lab/)
 

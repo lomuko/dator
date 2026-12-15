@@ -23,12 +23,6 @@ Instalación de 5,28 kWp (12 paneles de 440 W) con baterías DIY. Automatizació
 * **Protocolos:** MQTT, Zigbee, Modbus (para el inversor y baterias).
 * **Dashboards:** InfluxDB + Grafana para métricas de eficiencia energética.
 
-<h1>La Saga del Porche Solar</h1>
+## La Saga del Porche Solar
 
-<ul>
-  {% for post in site.home-lab %}
-    <li>
-      <a href="{{ post.url }}">{{ post.title }}</a>
-    </li>
-  {% endfor %}
-</ul>
+{% include home-lab-list.html %}

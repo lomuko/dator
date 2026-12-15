@@ -1,0 +1,12 @@
+{%- comment -%} Listado de entradas recientes. Uso: {% include recent-entries.html source="posts" limit=4 %} {%- endcomment -%}
+<div class="entries-list">
+{%- if include.source == "home-lab" -%}
+  {%- assign items = site.home-lab | where_exp: "d", "d.url != '/home-lab/'" | sort: "date" | reverse -%}
+{%- else -%}
+  {%- assign items = site.posts -%}
+{%- endif -%}
+{%- assign max_items = include.limit | default: 4 -%}
+{%- for post in items limit: max_items %}
+  {% include archive-single.html type="list" %}
+{%- endfor %}
+</div>

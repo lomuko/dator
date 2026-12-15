@@ -1,0 +1,15 @@
+{%- comment -%} Secciones del blog agrupadas por categoría. {%- endcomment -%}
+{% assign secciones = "energia-solar|Energía solar,domotica|Domótica,programacion|Programación,ia|Inteligencia artificial" | split: "," %}
+{% for s in secciones %}
+  {% assign par = s | split: "|" %}
+  {% assign cat = par[0] %}
+  {% assign entradas = site.posts | where_exp: "p", "p.categories contains cat" %}
+  {% if entradas.size > 0 %}
+<h2 id="{{ cat }}" class="archive__subtitle">{{ par[1] }}</h2>
+<div class="entries-list">
+  {% for post in entradas %}
+    {% include archive-single.html type="list" %}
+  {% endfor %}
+</div>
+  {% endif %}
+{% endfor %}
