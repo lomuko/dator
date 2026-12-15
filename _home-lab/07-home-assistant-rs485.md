@@ -44,11 +44,13 @@ Es la experiencia más repetida en el grupo: *"a mí se me desconectaba mucho el
 * **2 cables de red** a los que cortas un extremo.
 
 ### Qué adaptador comprar
+
 Funcionan los de chip **CH340, FTDI o CP2102**, que en Linux aparecen como `/dev/ttyUSB0`. **Evita los que aparecen como `ttyACM0`**: el addon del JK los desaconseja expresamente.
 
 Si puedes, coge uno que tenga **borne de GND** y protección (diodos TVS, fusible rearmable), como los de Waveshare. Los baratos de solo 2 hilos (A y B) suelen funcionar, pero son más sensibles al ruido.
 
 ### Las lucecitas del adaptador
+
 Los adaptadores tienen dos LEDs, **TX** (envía) y **RX** (recibe), y son la mejor herramienta de diagnóstico que vas a tener. El addon del JK tiene una [animación que lo explica muy bien](https://raw.githubusercontent.com/jean-luc1203/jkbms-rs485-addon/main/images/Fonctionnement-LED-cable-rs485.gif). Resumen:
 
 * **Parpadean TX y RX:** Home Assistant pregunta y el equipo contesta. Todo bien.
@@ -75,6 +77,7 @@ Por eso uso **dos buses separados**, uno para el inversor y otro para la baterí
 ## ⚡ 4. El inversor Deye con el addon de Kellerza
 
 ### Por qué Kellerza
+
 Hay muchas opciones para leer un Deye: ESP32 con ESPHome, gateways Modbus-TCP, el dongle modificado… En el grupo la que más se recomienda es el **[addon de Kellerza](https://kellerza.github.io/sunsynk/)**, y es la que uso:
 
 * Lee y **escribe**: puedes cambiar el modo de trabajo o los horarios de carga desde HA.
@@ -83,6 +86,7 @@ Hay muchas opciones para leer un Deye: ESP32 con ESPHome, gateways Modbus-TCP, e
 * Soporta Deye, Sunsynk y Turbo Energy (que son Deye con otra pegatina), monofásicos y trifásicos.
 
 ### El cable: un mismo RJ45 para la batería y para Home Assistant
+
 Aquí está el detalle que más me costó entender. En mi Deye, la **batería y Home Assistant tienen que compartir el mismo conector**.
 
 El Deye habla con el **JK BMS por CAN**. Por ese cable el inversor recibe en tiempo real todo lo que sabe el BMS: el SOC, la tensión, la corriente, los límites de carga y descarga… y así carga y descarga la batería con datos reales en vez de con estimaciones. Esa conexión **no se puede quitar**.
@@ -100,6 +104,7 @@ El problema es que el puerto de comunicaciones del Deye es un **RJ45 "2 en 1"**:
 La distribución puede variar según el modelo y el firmware, así que **compruébala en el manual de tu inversor** antes de cortar nada.
 
 ### Mi solución: un cable en Y
+
 Como un cable de red normal no puede ir a dos sitios a la vez, hice **un cable dividido**:
 
 * Un **RJ45 macho** que entra en el puerto de comunicaciones del Deye.
@@ -116,12 +121,14 @@ Así la batería sigue hablando con el inversor por CAN, sin enterarse de nada, 
 <!-- 📷 FOTO: el cable en Y: rama CAN hacia la batería y rama RS485 atornillada al adaptador (A+, B−, GND) -->
 
 ### Instalación
+
 1. En Home Assistant: **Ajustes → Complementos → Tienda → ⋮ → Repositorios** y añades `https://github.com/kellerza/hass-addons`.
 2. Instalas **"Sunsynk/Deye Inverter Add-on (multi)"**.
 3. Necesitas un broker MQTT: en Home Assistant OS, el complemento **Mosquitto** con la integración MQTT.
 4. Buscas la ruta del adaptador en **Ajustes → Sistema → Hardware → Todo el hardware** (algo como `/dev/ttyUSB0`).
 
 ### Configuración
+
 Esta es la base que uso (los valores van en la pestaña *Configuración* del addon, en modo YAML):
 
 ```yaml
@@ -149,6 +156,7 @@ READ_SENSORS_BATCH_SIZE: 20
 <!-- 📷 CAPTURA: Sunsynk Power Flow Card funcionando -->
 
 ### Alternativa sin USB: gateway Modbus-TCP
+
 Si tu servidor no está cerca del inversor, el grupo usa mucho un **gateway RS485 a Ethernet** (tipo Waveshare, mejor con PoE). Se cuelga del RS485 del Deye y en el addon solo cambias el puerto:
 
 ```yaml
@@ -166,6 +174,7 @@ Para el JK uso el addon **[SmartPhoton JK-BMS RS485](https://github.com/jean-luc
 Antes se usaban sobre todo ESP32 con ESPHome (los proyectos de *syssi* por Bluetooth, y de *txubelaxu* o *Sleeper85* por RS485). Funcionan, pero exigen flashear y mantener un ESP32. El addon se instala en HA y listo.
 
 ### El cable
+
 El JK PB tiene varios RJ45 en el frontal. El RS485 es el que usan los BMS para hablar entre ellos en paralelo, y el **CAN es otro** (el segundo por la izquierda), que es el que normalmente va al inversor. Hay que usar el **RS485**.
 
 Igual que en el Deye: cable de red cortado, **A y B** al adaptador. En el grupo comentan que el JK lleva B y A en los pines 1 y 2, como el Deye, pero **compruébalo en el manual de tu versión**. Dos avisos del propio autor del addon:
@@ -176,6 +185,7 @@ Igual que en el Deye: cable de red cortado, **A y B** al adaptador. En el grupo 
 <!-- 📷 FOTO: frontal del JK BMS señalando el puerto RS485 y el CAN -->
 
 ### Modo de trabajo: ¿quién es el maestro?
+
 Aquí está la clave (sección 3). El addon tiene dos modos, que se eligen con `bms_broadcasting`:
 
 | Modo | `bms_broadcasting` | Quién manda | Puedes cambiar parámetros |
@@ -187,6 +197,7 @@ Aquí está la clave (sección 3). El addon tiene dos modos, que se eligen con `
 * **Varias baterías ya funcionando como maestro + esclavos** (con el maestro hablando con el Deye por CAN): modo escucha. Así no rompes la comunicación entre los BMS ni con el inversor.
 
 ### Instalación y configuración
+
 1. **Ajustes → Complementos → Tienda → ⋮ → Repositorios** y añades `https://github.com/jean-luc1203/jkbms-rs485-addon`.
 2. Instalas el addon y configuras:
 

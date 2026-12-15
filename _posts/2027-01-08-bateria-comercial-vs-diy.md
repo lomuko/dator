@@ -51,12 +51,14 @@ No es un blanco o negro. En la práctica hay cuatro caminos:
 ## ⚠️ 4. Los riesgos que se ven en el grupo
 
 **En DIY:**
+
 * **Celdas defectuosas o de dudosa procedencia.** Las compras a ciegas en grandes plataformas han dado sustos (bornes quemados antes de usarse, celdas que no dan la capacidad). La recomendación unánime: **proveedor con trayectoria** que dé la cara si una celda llega mal.
 * **Grado A que no lo es.** Mucha celda vendida como grado A es en realidad grado B. Para una vivienda, una buena grado B suele bastar, pero conviene saber lo que se compra.
 * **Errores de montaje** que se pagan meses después: cajas que revientan por la expansión, bornes arrancados por apretar de más, desbalanceos por busbars flojos.
 * **El peso.** Una batería de 16 celdas de 280 Ah, con su caja, ronda los 100 kg. Moverla o colgarla de una pared no es trivial.
 
 **En comercial:**
+
 * **Ecosistemas cerrados.** Algunas marcas solo funcionan con su propio inversor. Comprueba la compatibilidad antes.
 * **Degradación sin visibilidad.** Un compañero con módulos Pylontech de cinco años notaba que *"ya no rinden igual"*, pero sin acceso a las celdas es difícil saber por qué.
 * **Ampliar después.** Las marcas cambian de modelo y, años después, puede que no encuentres el mismo módulo para ampliar.

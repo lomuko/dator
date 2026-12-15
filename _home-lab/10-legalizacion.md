@@ -47,11 +47,13 @@ El RD 244/2019 define las modalidades de autoconsumo. Para una vivienda, en la p
 | **Con excedentes no acogida** | Lo vendes al mercado | Alta como productor, representante de mercado, fiscalidad… Pensada para empresas |
 
 ### Sin excedentes
+
 Es la opción más sencilla de tramitar. Tu inversor tiene que tener un **mecanismo antivertido** que impida *en todo momento* verter a la red. En un Deye es el modo **Zero Export** con su medidor o pinza. El instalador debe justificar que el sistema cumple, normalmente con la documentación del fabricante.
 
 **Pega:** lo que sobra cuando la batería está llena se pierde (el inversor recorta la producción, como vimos en el [post de automatizaciones](/home-lab/automatizaciones-excedentes/)).
 
 ### Con compensación simplificada
+
 Es la más popular. Lo que viertes se valora a un precio acordado con tu comercializadora (habitualmente unos **5–8 céntimos/kWh**) y se **descuenta del término de energía** de tu factura de ese mes. Dos limitaciones que conviene conocer:
 
 * **El descuento nunca supera lo que pagas por la energía consumida** ese mes. No te van a ingresar dinero: como mucho, el término de energía se queda a cero.
@@ -60,6 +62,7 @@ Es la más popular. Lo que viertes se valora a un precio acordado con tu comerci
 Algunas comercializadoras ofrecen **"batería virtual"**: guardan en euros el excedente que no se ha podido compensar ese mes para usarlo en meses siguientes. No es una figura legal del RD, sino un producto comercial. Lee la letra pequeña.
 
 ### ¿Cuál me conviene con batería?
+
 Con una batería bien dimensionada, el excedente real es pequeño: sobre todo días largos de verano con la batería llena. Muchos en el grupo empiezan **sin excedentes** por sencillez y pasan a **compensación** si ven que pierden mucha producción en verano. Cambiar de modalidad está permitido, adaptando la instalación y haciendo el trámite correspondiente.
 
 ---
@@ -69,6 +72,7 @@ Con una batería bien dimensionada, el excedente real es pequeño: sobre todo d�
 Para una vivienda unifamiliar con una instalación de hasta 100 kW en baja tensión:
 
 ### Paso 1: Ayuntamiento
+
 Antes de empezar la obra: **declaración responsable, comunicación previa o licencia**, según tu municipio. Normalmente piden:
 
 * Presupuesto o memoria descriptiva.
@@ -78,22 +82,26 @@ Antes de empezar la obra: **declaración responsable, comunicación previa o lic
 💡 **Pregunta por bonificaciones.** Muchos ayuntamientos bonifican el ICIO y/o el **IBI** durante varios años por instalar autoconsumo. Mira la ordenanza fiscal de tu municipio, porque puede compensar buena parte de los gastos.
 
 ### Paso 2: Diseño técnico
+
 * **Hasta 10 kW:** **Memoria Técnica de Diseño (MTD)**, que puede hacer el propio instalador.
 * **Más de 10 kW:** **proyecto** firmado por un técnico competente.
 
 La potencia que cuenta es la **del inversor**, no la de los paneles. Un caso del grupo: 4,6 kWp de paneles con un inversor de 6 kW se legalizan como 6 kW.
 
 ### Paso 3: Certificado de Instalación Eléctrica (CIE)
+
 El famoso **boletín**. Lo emite una **empresa instaladora habilitada**, que lo registra en el órgano de Industria de tu comunidad autónoma, normalmente por vía telemática. Junto al CIE se presentan la MTD o el proyecto, las fichas técnicas y las declaraciones de conformidad de paneles e inversor.
 
 En **Cantabria**, la legalización de instalaciones de baja tensión se tramita a través de la [sede electrónica del Gobierno de Cantabria](https://sede.cantabria.es/sede/), en el procedimiento de *Legalización de instalaciones de Baja Tensión*. Normalmente lo presenta la empresa instaladora.
 
 ### Paso 4: Registro de autoconsumo y distribuidora
+
 Para instalaciones de baja tensión de menos de 100 kW, el RD 244/2019 establece que **la comunidad autónoma remite la información a la distribuidora**, que adapta tu contrato de acceso. No tienes que hacer la gestión tú con la distribuidora.
 
 Si vas **con excedentes**, la distribuidora asigna un **CAU** (Código de Autoconsumo: tu CUPS seguido de una "A" y tres cifras). El instalador suele pedirlo al principio del proceso.
 
 ### Paso 5: Comercializadora
+
 Si vas con compensación, firmas con tu comercializadora el **contrato de compensación de excedentes** y el precio al que te valoran cada kWh vertido. Compara: la diferencia entre comercializadoras puede ser de varios céntimos por kWh.
 
 ---
@@ -109,6 +117,7 @@ En la práctica, en el grupo se ven tres caminos:
 3. **Comprar un kit a una empresa que incluya la legalización.** Menos libertad para elegir componentes, pero sin sorpresas.
 
 ### ¿Y la batería DIY?
+
 Es la pregunta incómoda del grupo. Una batería montada por ti con celdas sueltas **no tiene marcado CE como conjunto**, y algunos instaladores no quieren certificarla. Opciones que se comentan:
 
 * Legalizar la instalación fotovoltaica (paneles + inversor) y añadir la batería después.
@@ -121,6 +130,7 @@ Más allá del papeleo, piensa en el **seguro del hogar**: si hay un incendio, l
 ## 💶 5. Deducciones y ayudas (2026)
 
 ### Nueva deducción en el IRPF por autoconsumo
+
 El **Real Decreto-ley 7/2026** (convalidado en marzo de 2026) introduce una **deducción específica para instalaciones de autoconsumo renovable** realizadas en 2026:
 
 * **10 %** de la inversión (20 % en viviendas de edificios predominantemente residenciales).
@@ -129,26 +139,28 @@ El **Real Decreto-ley 7/2026** (convalidado en marzo de 2026) introduce una **de
 * Requisito clave: la instalación tiene que contar con sus autorizaciones, en particular el **CIE**. Otra razón para legalizar.
 
 ### Deducciones por eficiencia energética
+
 Las deducciones del IRPF por obras de mejora de eficiencia energética en vivienda (20 % y 40 %) están **prorrogadas hasta el 31 de diciembre de 2026**. Requieren un **certificado energético antes y otro después** de la obra que demuestren la mejora (reducción del 30 % del consumo de energía primaria no renovable, o pasar a letra A o B, para el tramo del 40 %). Una fotovoltaica con batería suele ayudar mucho en el certificado.
 
 > Las deducciones tienen requisitos de compatibilidad, forma de pago (nunca en efectivo) y documentación. **Confírmalo con la Agencia Tributaria o un asesor** antes de contar con ese dinero.
 
 ### Ayudas locales
+
 IBI e ICIO bonificados según tu ayuntamiento, y posibles convocatorias autonómicas. Las subvenciones directas suelen exigir **factura de una empresa instaladora**, algo difícil de encajar con el DIY puro.
 
 ---
 
 ## ✅ Checklist
 
-- [ ] Decidir modalidad: sin excedentes o con compensación
-- [ ] Ayuntamiento: declaración responsable o licencia + ICIO (y preguntar por bonificaciones)
-- [ ] Instalador habilitado que haga la MTD y emita el CIE
-- [ ] CAU (si hay excedentes)
-- [ ] Registro en Industria (la comunidad autónoma comunica a la distribuidora)
-- [ ] Contrato de compensación con la comercializadora (si hay excedentes)
-- [ ] Antivertido bien configurado y probado (si no hay excedentes)
-- [ ] Avisar a la aseguradora del hogar
-- [ ] Guardar facturas y certificados para las deducciones
+* [ ] Decidir modalidad: sin excedentes o con compensación
+* [ ] Ayuntamiento: declaración responsable o licencia + ICIO (y preguntar por bonificaciones)
+* [ ] Instalador habilitado que haga la MTD y emita el CIE
+* [ ] CAU (si hay excedentes)
+* [ ] Registro en Industria (la comunidad autónoma comunica a la distribuidora)
+* [ ] Contrato de compensación con la comercializadora (si hay excedentes)
+* [ ] Antivertido bien configurado y probado (si no hay excedentes)
+* [ ] Avisar a la aseguradora del hogar
+* [ ] Guardar facturas y certificados para las deducciones
 
 ---
 
@@ -163,6 +175,7 @@ Para el DIYer, el truco es **pensar en la legalización desde el principio**: el
 ---
 
 **Fuentes:**
-- [Real Decreto 244/2019 (BOE, texto consolidado)](https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089)
-- [Agencia Tributaria: medidas del Real Decreto-ley 7/2026](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/marzo/23/medidas-materia-tributacion.html)
-- [Sede electrónica del Gobierno de Cantabria](https://sede.cantabria.es/sede/)
+
+* [Real Decreto 244/2019 (BOE, texto consolidado)](https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089)
+* [Agencia Tributaria: medidas del Real Decreto-ley 7/2026](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/marzo/23/medidas-materia-tributacion.html)
+* [Sede electrónica del Gobierno de Cantabria](https://sede.cantabria.es/sede/)

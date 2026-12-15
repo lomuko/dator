@@ -46,9 +46,10 @@ La regla es sencilla: **consumir lo justo y necesario, y que lo necesario salga,
 ## 🚿 3. Sustituir el gas: agua caliente y cocina
 
 ### El agua caliente
+
 Puse un **termo eléctrico de 100 litros delante del calentador de gas**, no en su lugar:
 
-```
+```text
 Agua fría ──▶ TERMO ELÉCTRICO (100 L) ──▶ válvula termostática (45 °C)
                                               │
                          ¿agua del termo < 45 °C?
@@ -75,6 +76,7 @@ El termo no lo enciendo yo: lo decide **Home Assistant** según los excedentes, 
 <!-- 📷 FOTO: la válvula termostática y el mezclador -->
 
 ### La cocina
+
 Tenemos una **placa mixta de gas e inducción**: **inducción** cuando sobra electricidad (casi siempre en primavera y verano) y **gas** los días que vamos justos. La única excepción fija es la cafetera italiana de aluminio, que no funciona en inducción: un café para dos cada dos o tres días.
 
 ---
@@ -152,12 +154,12 @@ automation:
 
 *Ajusta los nombres de las entidades a los tuyos.* Fíjate en los **umbrales distintos** para encender y apagar (humedad 65 % / 55 %, batería 94 % / 80 %): evitan que el aparato se encienda y apague cada minuto.
 
-
 ---
 
 ## 🏠 6. Domótica: que la casa decida sola
 
 ### PV Excess Control: un "director de orquesta" para los excedentes
+
 Cuando tienes varios aparatos que quieres alimentar con lo que sobra (termo, deshumidificadores, depuradora, coche…), escribir una automatización para cada uno se complica: ¿quién va primero?, ¿qué pasa si no hay para todos?, ¿cómo evito que se enciendan y apaguen sin parar?
 
 Para eso uso **[PV Excess Control](https://github.com/nicorusti/ha-advanced-blueprints)**, un *blueprint* de Home Assistant que funciona con **pyscript** (se instala desde HACS). Lo que hace:
@@ -175,6 +177,7 @@ Un par de avisos: hay que configurar pyscript para permitir todas las importacio
 <!-- 📷 CAPTURA: configuración de PV Excess Control para el termo -->
 
 ### Ahorrar sin gastar más
+
 No todo es *encender cosas cuando sobra*. La domótica también ahorra **evitando desperdicios**:
 
 * **Persianas inteligentes.** En invierno, **subirlas** en las horas de sol en las fachadas soleadas: calefacción gratis. En verano, **bajarlas** en las horas de más calor: menos aire acondicionado.

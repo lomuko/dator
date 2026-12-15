@@ -14,9 +14,11 @@ He desarrollado mi carrera principalmente en el ecosistema **Java**, especializ�
 ## 💼 Trayectoria Detallada
 
 ### 🛠️ Freelance Java & Intershop Consultant
+
 **Valtech / Wunderman Thompson** | *Nov 2020 – Mayo 2024*
 
 Especialista backend en proyectos internacionales para grandes retailers europeos, enfocado en escalabilidad y rendimiento.
+
 * **Backend & APIs:** Desarrollo de funcionalidades core y REST APIs siguiendo estándares de alta disponibilidad.
 * **Búsqueda Avanzada:** Integración y optimización de **Solr**, mejorando los tiempos de respuesta y la relevancia en el descubrimiento de productos.
 * **Data Performance:** Optimización de consultas complejas en **Oracle y MSSQL**, asegurando la estabilidad del sistema en entornos con tráfico 24/7.
@@ -25,9 +27,11 @@ Especialista backend en proyectos internacionales para grandes retailers europeo
 ---
 
 ### 🚀 Java & Intershop Consultant
+
 **Incentro** | *Julio 2013 – Noviembre 2020*
 
 Desarrollo y mantenimiento evolutivo de plataformas para clientes internacionales de alto impacto como **G-Star RAW**, **Wolters Kluwer NL**, **Coop** y **Novamedia**.
+
 * **Technical Upgrades:** Participé activamente en las migraciones de **Intershop (7.5 → 7.9)**, contribuyendo a reducir la deuda técnica y mejorar la estabilidad general.
 * **E-commerce Operations:** Gestión de flujos de replicación de datos, promociones complejas y catálogos de gran volumen.
 * **DevOps Support:** Soporte activo en tareas de operaciones y mantenimiento preventivo de sistemas de misión crítica.
@@ -35,6 +39,7 @@ Desarrollo y mantenimiento evolutivo de plataformas para clientes internacionale
 ---
 
 ### 💻 C# Developer
+
 **Santander Town Hall / Quality Objects** | *Enero 2013 – Julio 2013*
 
 * Desarrollo de aplicaciones web internas utilizando **C#/.NET** y arquitecturas de capas con **WCF**.
@@ -42,6 +47,7 @@ Desarrollo y mantenimiento evolutivo de plataformas para clientes internacionale
 ---
 
 ### 🛡️ Java Analyst
+
 **Mutua Madrileña** | *Agosto 2008 – Mayo 2012*
 
 * Desarrollo y mantenimiento de aplicaciones web bajo estándares **J2EE**.
@@ -50,6 +56,7 @@ Desarrollo y mantenimiento evolutivo de plataformas para clientes internacionale
 ---
 
 ### 🌱 Junior Developer
+
 **Indra** | *Febrero 2007 – Junio 2008*
 
 * Implementación de funcionalidades para plataformas del sector seguros utilizando **J2EE MVC**, Spring y Ajax.
@@ -67,6 +74,7 @@ Desarrollo y mantenimiento evolutivo de plataformas para clientes internacionale
 ---
 
 ## 🚀 Actualmente
+
 Desde mayo de 2024, compagino proyectos de **Ingeniería Aplicada (Solar/IoT)** con la actualización constante de mi stack técnico a **Java 17 y Spring Boot 3**, buscando siempre la eficiencia y el código limpio.
 
 [Descargar CV en PDF]({{ "/assets/cv-david-tortajada-es.pdf" | relative_url }}){: .btn .btn--primary}

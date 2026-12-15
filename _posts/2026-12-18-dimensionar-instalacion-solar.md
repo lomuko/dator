@@ -32,11 +32,13 @@ Con los datos horarios se ve enseguida el reparto: lo que consumes de día lo cu
 ## ☀️ 2. Los paneles
 
 ### La cuenta rápida
+
 **kWp necesarios ≈ consumo anual ÷ producción anual por kWp de tu zona.**
 
 La producción por kWp depende mucho de dónde vivas y de la orientación. Para estimarla, la herramienta de referencia es [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/es/), de la Comisión Europea: le das la ubicación, la inclinación y la orientación, y te dice cuántos kWh producirá cada kWp mes a mes.
 
 ### Las reglas del grupo
+
 * **Sobredimensiona paneles, sobre todo en el norte.** Los paneles son la parte más barata de la instalación. En invierno la producción cae a una fracción de la de verano, y la única forma de cubrir los días grises es tener más superficie. Un compañero que vive en aislada lo resume: *"sobredimensioné la instalación de paneles y vivo perfecto"*.
 * **Este–oeste no es malo.** Produce algo menos en total que sur, pero reparte la producción a lo largo del día, que es justo cuando consumes. Con batería y vertido cero, una curva más plana y larga se aprovecha mejor.
 * **El inversor admite más paneles que su potencia nominal.** Es normal instalar algo más de kWp que kW de inversor, porque los paneles casi nunca dan su potencia pico. El límite real lo marcan la **tensión y la corriente máximas de cada MPPT**: revisa la ficha técnica.
@@ -88,6 +90,7 @@ Mi instalación: **5,28 kWp** (12 paneles en dos strings), un Deye híbrido de 8
 *"Previsión solar" es la estimación de Solcast para mis paneles: lo que podrían haber producido. "Producción solar usada" es lo que el inversor realmente produjo.*
 
 ### Cuatro lecciones
+
 **1. De abril a septiembre, cero compras a la red.** La instalación cubre el 100 % del consumo durante medio año. En octubre empiezan las primeras compras, todavía mínimas.
 
 **2. Con vertido cero, más de la mitad del potencial se pierde en verano.** Los paneles podrían dar 21–27 kWh al día, pero como no vierto a la red y la batería se llena, el inversor recorta la producción a lo que consumo: unos 10 kWh. Si quisiera aprovechar ese excedente, tengo dos caminos: **mover consumos al mediodía** (termo, lavadora… lo cuento en el [post de automatizaciones](/home-lab/automatizaciones-excedentes/)) o **pasar a compensación de excedentes** (ver [legalización](/home-lab/legalizacion/)).

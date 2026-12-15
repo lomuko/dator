@@ -14,7 +14,7 @@ header:
 
 ## 👋 Hola, soy David
 
-Bienvenido a mi espacio personal. Soy un ingeniero de software que cree en la **simplicidad**, la **mantenibilidad** y el **aprendizaje continuo**. 
+Bienvenido a mi espacio personal. Soy un ingeniero de software que cree en la **simplicidad**, la **mantenibilidad** y el **aprendizaje continuo**.
 
 **Senior Java Developer especializado en e-commerce**, con más de 15 años de experiencia construyendo y manteniendo plataformas para empresas internacionales.
 
@@ -48,14 +48,17 @@ Durante mi carrera he trabajado en proyectos de alto impacto:
 ## 🧠 Tecnologías
 
 **Backend**
+
 - Java
 - Spring / Spring Boot
 - REST APIs
 
 **E-commerce**
+
 - Intershop
 
 **Otros**
+
 - Git / CI-CD
 - SQL (Oracle, MSSQL)
 - Arquitectura de software

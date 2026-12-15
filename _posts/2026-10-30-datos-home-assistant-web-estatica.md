@@ -19,7 +19,7 @@ Mi web es **estática**: Jekyll y GitHub Pages, sin servidor, sin base de datos.
 
 ## 🧭 1. La arquitectura
 
-```
+```text
 Home Assistant ──(cada noche)──▶ daily.json ──▶ repo público en GitHub
                                                        │
                      navegador del visitante ◀── fetch()
@@ -34,6 +34,7 @@ Tres piezas, cada una haciendo **una sola cosa**:
 3. **La web** no sabe nada de Home Assistant: el navegador del visitante descarga el JSON y pinta las gráficas.
 
 ### Por qué así
+
 * **Seguridad:** mi Home Assistant **no está expuesto a internet**. La web nunca habla con mi casa; solo lee un fichero ya publicado.
 * **Desacoplamiento:** puedo cambiar la web sin tocar Home Assistant y al revés. El contrato entre los dos es el formato del JSON.
 * **Coste cero:** GitHub Pages para la web, un repositorio para los datos.
@@ -97,6 +98,7 @@ Un consejo si lo montas: usa un **token de GitHub de permisos mínimos** (*fine-
 En la web, la página de datos es casi solo esto:
 
 {% raw %}
+
 ```liquid
 ---
 permalink: /solar-data/
@@ -106,6 +108,7 @@ layout: single
 
 {% include solar-dashboard.html lang="es" %}
 ```
+
 {% endraw %}
 
 La URL del JSON está en `_config.yml`, así que si un día muevo los datos solo cambio una línea:

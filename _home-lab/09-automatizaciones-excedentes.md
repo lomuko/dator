@@ -41,6 +41,7 @@ Con batería, la energía solar tiene **tres destinos posibles**, por este orden
 El objetivo de las automatizaciones es **mover consumos flexibles** (termo, depuradora, lavadora, coche) a las horas de sol, sin dejar la batería vacía para la noche.
 
 ### ⚠️ La trampa del vertido cero
+
 Si tu Deye está en **Zero Export** (sin vertido), el inversor **recorta la producción** de los paneles cuando la batería está llena y no hay consumo. El excedente existe, pero **no lo ves**: no aparece como exportación porque el inversor directamente no produce.
 
 Por eso, con vertido cero, no te sirve la regla de "si estoy exportando X W, enciende". Necesitas otra señal:
@@ -102,6 +103,7 @@ automation:
 **Por qué dos umbrales (95 % para encender, 85 % para apagar):** para evitar que el termo se encienda y apague cada minuto cuando el SOC ronda un único valor. Se llama histéresis y es la clave de cualquier automatización de este tipo.
 
 ### ¿Y si quiero aprovechar cada vatio?
+
 Los relés todo/nada encienden el termo entero (por ejemplo 2 kW) aunque solo sobren 800 W. Para modular la potencia existen **derivadores de excedentes** con regulador (SSR o dimmer). En el grupo el más citado es **FreeDS**, un proyecto libre con ESP32. Tiene sentido sobre todo en instalaciones **sin batería** o con vertido.
 
 <!-- 📷 CAPTURA: gráfica del día con el termo arrancando cuando la batería llega al 95 % -->
@@ -109,6 +111,7 @@ Los relés todo/nada encienden el termo entero (por ejemplo 2 kW) aunque solo so
 ---
 
 ### Cuando son varios aparatos: PV Excess Control
+
 Con un termo, dos automatizaciones bastan. Pero cuando quieres alimentar con excedentes **varios aparatos** (termo, deshumidificadores, depuradora, coche…), aparecen las preguntas: ¿quién va primero?, ¿qué pasa si no hay para todos?
 
 Yo lo resolví con **[PV Excess Control](https://github.com/nicorusti/ha-advanced-blueprints)**, un *blueprint* que funciona con **pyscript** (instalable desde HACS). Creas una automatización por aparato con su **prioridad**, y el optimizador reparte lo que sobra teniendo en cuenta la producción, el consumo y el nivel de la batería. Funciona también en **vertido cero**, apoyándose en la previsión de Solcast, y puede **regular la corriente** de aparatos que lo admitan, como un cargador de coche. En mi casa gestiona el termo y los deshumidificadores.
@@ -124,11 +127,13 @@ Esta es la automatización con más impacto en invierno, y la que más se coment
 **La idea:** si mañana va a hacer mal día, carga la batería **de la red en horario valle** (barato). Si mañana va a hacer sol, no lo hagas, porque los paneles la llenarán gratis.
 
 ### Ingredientes
+
 * **Previsión solar:** la integración **Forecast.Solar** (viene con HA) crea un sensor con la producción estimada de mañana, normalmente `sensor.energy_production_tomorrow`. Solcast (vía HACS) es más precisa pero requiere registro.
 * **Precio de la luz** (opcional): la integración **PVPC** de HA (`sensor.esios_pvpc`) si estás en tarifa regulada.
 * **Control del inversor:** con `settings` activado en Kellerza tienes entidades para los programas de horario del Deye (*System Mode*): SOC objetivo de cada franja y si puede cargar de red.
 
 ### La versión escalonada
+
 Un compañero del grupo lo tiene así, y me parece la mejor forma de pensarlo: a las 22:00 mira la previsión y fija el SOC objetivo de la franja de madrugada.
 
 | Previsión mañana | SOC objetivo cargando de red |
@@ -142,6 +147,7 @@ Un compañero del grupo lo tiene así, y me parece la mejor forma de pensarlo: a
 Los números **dependen totalmente de tu consumo y tu producción**. Con ~7 kWh/día de consumo y 5 kWp, mis umbrales no se parecerán a los de una casa con aerotermia.
 
 {% raw %}
+
 ```yaml
 automation:
   - alias: "Carga nocturna según previsión"
@@ -171,11 +177,13 @@ automation:
         data:
           option: "{{ 'Allow Grid' if prevision < 20 else 'No Grid or Gen' }}"
 ```
+
 {% endraw %}
 
 > Los nombres y las opciones exactas de las entidades de programa (`prog1_...`) dependen de tu versión del addon y de tu modelo. Míralas antes en la ficha del dispositivo en HA. Y asegúrate de que la franja horaria del programa 1 en el inversor coincide con tu horario valle.
 
 ### Mi versión: cargar solo cuando la luz está regalada
+
 Con la tarifa **PVPC** el precio cambia cada hora, y hay horas (sobre todo de madrugada, o con mucho viento y sol en el sistema) en las que la electricidad está **muy barata**. Mi automatización actual aprovecha eso: **solo carga la batería desde la red cuando el precio baja de un umbral** que yo marco, por ejemplo **0,02 €/kWh**.
 
 La lógica es sencilla:
@@ -232,6 +240,7 @@ Unos apuntes:
 <!-- TODO: si quieres, pega tu automatización real y la sustituyo -->
 
 ### Otra regla útil: forzar el 100 % de vez en cuando
+
 Como vimos en el [post de baterías](/home-lab/baterias-diy/), el BMS necesita llegar al **100 % real** periódicamente para recalibrar el SOC. En invierno puedes pasar semanas sin llegar. Un compañero del grupo fuerza la carga nocturna completa cuando el SOC de sus dos baterías **difiere más de un 5 %**, señal de que los BMS se han descalibrado. Otra opción más simple: forzarla si han pasado más de 7 días sin llegar al 100 %.
 
 ---
@@ -244,6 +253,7 @@ El coche es el **consumo flexible más grande** de una casa: 7 kW durante horas.
 * **Control desde Home Assistant.** HA lee la exportación (o el SOC y la producción) y ajusta la corriente máxima del cargador cada pocos segundos. Es más flexible (puedes decidir prioridades: primero batería, luego coche) y no depende de que el cargador sea compatible con tu inversor.
 
 ### Mi plan (cuando toque)
+
 Ahora mismo **no tengo coche eléctrico**, ni intención de comprarlo mientras el de combustión siga funcionando. Pero cuando falle, el eléctrico será la opción lógica, y los números ya están hechos:
 
 * **Lo que sobra:** en verano, mis paneles podrían producir 21–27 kWh al día, y la casa aprovecha unos 10. Se pierden entre **11 y 17 kWh diarios**.

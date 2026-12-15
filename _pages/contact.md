@@ -26,4 +26,5 @@ Para proyectos de desarrollo web y aplicaciones a medida para empresas, mira [Ma
 ---
 
 ### Ubicación
+
 📍 Santander, Cantabria (España) | Disponible para trabajo en remoto.

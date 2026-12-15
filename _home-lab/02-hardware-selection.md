@@ -21,6 +21,7 @@ order: 2
 Antes de comprar el primer tornillo, definí mi "stack" tecnológico bajo una premisa de ingeniería: **Soberanía Tecnológica**. No quería un sistema cerrado donde una actualización de términos de servicio o el cierre de una empresa dejaran mi casa a oscuras.
 
 Buscaba un sistema:
+
 * **Modular:** Capaz de escalar en capacidad de batería o paneles de forma independiente.
 * **Reparable:** Si un componente falla en 5 años, quiero poder sustituirlo yo mismo sin pasar por un servicio técnico propietario.
 * **Transparente:** Acceso total a los datos mediante protocolos estándar (Modbus, MQTT).
@@ -39,9 +40,11 @@ Elegí paneles de **Trina Solar (Vertex S+)** por su equilibrio entre rendimient
 | **Peso/Tamaño** | 22 kg / 1.76 m |
 
 ### 🧠 El factor "Manejabilidad"
+
 Aunque existen paneles de 600W+, su tamaño (~2.2m) los hace peligrosos para una instalación DIY a cierta altura. Optar por paneles de 1.76m permitió un montaje ágil entre dos personas y una menor carga estructural frente al viento.
 
 ### 🌤️ Ventaja Bifacial en el Norte
+
 En Cantabria, la luz difusa es la norma. Los paneles bifaciales no solo son estéticamente superiores al carecer de lámina trasera plástica (backsheet), sino que capturan el **albedo** (reflejo del suelo), sumando eficiencia en condiciones de baja radiación.
 
 ---
@@ -67,6 +70,7 @@ Para las baterías, huí de las soluciones comerciales "todo en uno" y opté por
 * **Ciclo de Vida:** Estimamos ~6000 ciclos. Con descargas superficiales del 20-25%, la vida útil proyectada supera los 15 años.
 
 ### 🛡️ El Guardián: JK BMS con Balanceo Activo
+
 Para gestionar el banco de baterías utilizo un **JK BMS**. En sistemas de gran capacidad, el **balanceo activo (2A)** es fundamental: no disipa la energía sobrante como calor, sino que la redistribuye entre las celdas, manteniendo la salud del pack a largo plazo.
 
 ---
@@ -76,11 +80,13 @@ Para gestionar el banco de baterías utilizo un **JK BMS**. En sistemas de gran 
 Uno de los mayores secretos en las instalaciones solares es el desglose real de costes. Aquí están mis números:
 
 ### Core Fotovoltaico
+
 * **Paneles (12 u.):** 857 €
 * **Banco Baterías (15kWh aprox):** 1.047 €
 * **Inversor Híbrido 8kW:** 1.263 €
 
 ### Estructura e Infraestructura
+
 * **Estructura (Acero/Madera):** ~784 €
 * **Cuadro Eléctrico y Protecciones:** ~252 €
 * **Varios (Cableado, conectores):** ~56 €
@@ -91,11 +97,10 @@ Uno de los mayores secretos en las instalaciones solares es el desglose real de 
 
 ## 🧠 Conclusión
 
-Por el precio de un coche de segunda mano, he conseguido un porche funcional y una planta de generación que cubre el consumo de mi vivienda casi por completo. Calculé unos 7 kWh/día; los [datos reales](/solar-data/) dicen que son más bien 9–10, y aun así de abril a septiembre no he comprado nada a la red. 
+Por el precio de un coche de segunda mano, he conseguido un porche funcional y una planta de generación que cubre el consumo de mi vivienda casi por completo. Calculé unos 7 kWh/día; los [datos reales](/solar-data/) dicen que son más bien 9–10, y aun así de abril a septiembre no he comprado nada a la red.
 
 Pero como ingeniero, el mayor valor no es el ahorro, sino la **comprensión total del sistema**. No es una "caja negra" instalada por terceros; es una herramienta que puedo monitorizar, tunear y mejorar.
 
 👉 **Siguiente paso: Del Hardware al Software**
 
 Ya tenemos los paneles, el inversor y las celdas. Pero ahora mismo no son más que metal y silicio "mudo". Para que este sistema sea realmente eficiente, necesitamos un cerebro que lo gestione. Te cuento cómo conecté todo este ecosistema a Home Assistant utilizando protocolos industriales (Modbus RS485) y cómo logré que la casa tome sus propias decisiones según el sol que haga en Cantabria.
-

@@ -42,6 +42,7 @@ En el grupo hay de todo: quien la monta con sus manos, quien compra un **kit con
 ## 🛒 2. Lista de la compra
 
 ### Las celdas
+
 El estándar para vivienda es **LiFePO₄ prismática de 3,2 V**, en configuración **16S** (16 en serie = 51,2 V nominales), que es lo que esperan los inversores de "bajo voltaje" tipo Deye.
 
 | Celda | Capacidad | Energía 16S | Precio orientativo* |
@@ -57,23 +58,28 @@ Algunos datos reales de compañeros: 16 celdas EVE de 280 Ah por **~820 € con 
 **¿Celdas de 628 Ah?** Es el debate del momento. A favor: un solo BMS para 32 kWh y nada de paralelos. En contra: el banco pesa **más de 200 kg**, si falla una celda pierdes el doble, y si llegan con distinta carga el balanceador tarda una eternidad. La opinión mayoritaria: **dos baterías de 16 kWh mejor que una de 32**, porque si una falla, la otra te sigue dando servicio.
 
 ### Grado A vs Grado B
+
 * **Grado A:** celdas de primera, capacidad y resistencia interna muy igualadas, con QR trazable. Son las que se pelean los fabricantes de coches eléctricos.
 * **Grado B:** pueden ser nuevas pero fuera de tolerancia, sobrantes o de lote secundario.
 
 Conclusión práctica del grupo: a estos precios, una buena grado B sirve para una vivienda, porque no exiges los ciclos de un coche. Lo importante es **comprar a un proveedor con trayectoria** y que te las cambie si alguna llega mal. Las compras a ciegas en AliExpress han dado más de un susto: bornes quemados con marcas de arco antes incluso de usar la batería.
 
 ### El BMS
+
 El rey indiscutible es el **JK BMS** (modelo *PB2A16S20P*, versión V19), con **balanceo activo de 2 A** y pantalla táctil opcional. Ronda los **115 – 130 €**.
 
 Por qué balanceo activo: en vez de quemar en resistencias la energía de las celdas más cargadas, la mueve a las más descargadas. Con celdas de 280–314 Ah, el balanceo pasivo de unos pocos mA no hace prácticamente nada.
 
 ### La caja
+
 Tres caminos:
+
 1. **Kit metálico completo** (caja + JK + pantalla + magnetotérmico): ~450 – 490 $.
 2. **Caja de rack sin BMS** (JKESS, Yixiang, Tewaycell…): ~160 € puesta en casa.
 3. **Caja propia** de madera o perfilería: 20 – 50 € de material. Más trabajo, pero ahí está el orgullo.
 
 ### El resto
+
 * Busbars flexibles (normalmente vienen con las celdas).
 * Separadores aislantes entre celdas (lámina epoxi, fibra o kevlar).
 * Cable de batería **siliconado** (aguanta más temperatura) y terminales de calidad.
@@ -81,6 +87,7 @@ Tres caminos:
 * **Llave dinamométrica**, polímetro de 4 dígitos y, si puedes, una fuente de laboratorio.
 
 ### Ejemplo de presupuesto real
+
 Desglose de un compañero del grupo para una batería de 14 kWh con caja de madera:
 
 | Concepto | Coste |
@@ -116,6 +123,7 @@ Este es el consejo que más se repite en el grupo, y el error más común de qui
 La curva de tensión del LiFePO₄ es **plana**: entre el 20 % y el 90 % de carga todas las celdas marcan 3,25 – 3,35 V, estén igualadas o no. **Por debajo de 3,40 V es imposible saber si una batería está balanceada.** Las diferencias solo aparecen arriba del todo, en la "rodilla" de carga.
 
 ### Cómo se hace
+
 1. Pon **las 16 celdas en paralelo**: todos los positivos juntos y todos los negativos juntos, con busbars o cable grueso.
 2. Cárgalas con una **fuente de laboratorio limitada en corriente** hasta **3,60 – 3,65 V**.
 3. Deja que la corriente caiga casi a cero y reposen unas horas.
@@ -123,6 +131,7 @@ La curva de tensión del LiFePO₄ es **plana**: entre el 20 % y el 90 % de carg
 Paciencia: con un cargador de 5 A, un compañero tardó **3 días** en llevar sus celdas de 2,5 V a 3,65 V. Son 280 Ah por celda.
 
 ### ¿Y si no tengo fuente?
+
 Puedes montarlo todo y dejar que el JK balancee, pero tienes que mantener la batería **en la ventana de balanceo** (por encima de 3,40–3,45 V por celda) el mayor tiempo posible. Si solo llegas arriba una hora al día con el sol, igualar celdas que vinieron con cargas distintas puede llevar **semanas**. Con celdas del mismo lote y carga parecida, menos de una semana.
 
 **Objetivo:** con las celdas por encima de 3,45 V, una diferencia entre la más alta y la más baja (*delta*) de **10 mV o menos**.
@@ -132,6 +141,7 @@ Puedes montarlo todo y dejar que el JK balancee, pero tienes que mantener la bat
 ## 🔩 5. Montaje mecánico: compresión y apriete
 
 ### La compresión no es opcional
+
 Las celdas prismáticas **se hinchan** al ciclar. Los fabricantes especifican trabajar con las celdas **comprimidas**: el datasheet de la EVE LF280K habla de unos **300 kgf** de precarga. En la práctica casi ninguna batería DIY (ni muchas comerciales) llega a esas cifras, pero hay que acercarse:
 
 * Celdas **juntas, sin huecos**, con separadores aislantes entre ellas.
@@ -139,6 +149,7 @@ Las celdas prismáticas **se hinchan** al ciclar. Los fabricantes especifican tr
 * Si haces la caja de madera, **refuérzala**. En el grupo hay fotos de cajas reventadas por la expansión, con tornillos arrancados.
 
 ### El apriete de los busbars
+
 * Usa la **llave dinamométrica** y el par que indica el datasheet de **tu** celda. Ni a ojo ni "bien fuerte": hay compañeros que han **arrancado el borne** con una carraca pequeña, y esa celda queda inservible.
 * Limpia los bornes antes de colocar los busbars.
 * **Un busbar flojo** es la causa número uno de desbalanceos raros, calentamientos y lecturas erróneas del BMS. Si siempre es la misma celda la que se descuadra, revisa primero su apriete.
@@ -148,11 +159,13 @@ Las celdas prismáticas **se hinchan** al ciclar. Los fabricantes especifican tr
 ## 🧠 6. Cableado y configuración del JK BMS
 
 ### Conexión
+
 1. Cables de muestreo (*balance leads*) **en orden**, de B0 (negativo de la celda 1) a B16. Algunos arneses traen un hilo extra en la celda 9: es normal, es para medir mejor esa celda.
 2. Sondas de temperatura pegadas a las celdas.
 3. Negativo general de la batería → **entrada B− del BMS**. El positivo va directo de la celda 16 al fusible y al magnetotérmico.
 
 ### Parámetros que funcionan
+
 Valores habituales en el grupo para 16S, sin apurar la batería para que dure más:
 
 | Parámetro | Por celda | Batería 16S |
@@ -171,12 +184,15 @@ Valores habituales en el grupo para 16S, sin apurar la batería para que dure m�
 ## 🔌 7. Conexión al inversor
 
 ### Sección de cable
+
 Dimensiona según la **corriente máxima del inversor**, no según la batería. Un Deye de 6 kW no pasa de unos 135 A. Como referencia del grupo, **50 mm² aguantan 200–220 A** en tramos de un par de metros. Si dudas, sube de sección: el cable sobredimensionado nunca ha quemado nada.
 
 ### Precarga de condensadores
+
 El inversor tiene condensadores enormes en la entrada de batería. Si cierras el magnetotérmico en frío, el pico de corriente produce un chispazo que castiga contactos y condensadores. Lo correcto, y poca gente lo hace, es **precargar**: conectar primero a través de una resistencia de potencia durante unos segundos, comprobar con el polímetro que la tensión se ha igualado y entonces cerrar el magnetotérmico.
 
 ### ¿Por voltaje o por comunicación?
+
 El eterno debate del grupo:
 
 * **Por comunicación (CAN / RS485):** el BMS le dice al inversor el SOC y los límites de corriente. En Deye funciona muy bien con el protocolo **Pylontech LV por CAN**. Aprovechas mejor la batería y el inversor sabe exactamente cuánto le queda. Comprueba que en la pantalla del inversor aparece **"Li"** junto al icono de batería; si no, no está comunicando.

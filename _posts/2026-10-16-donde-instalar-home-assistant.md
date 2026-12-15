@@ -34,18 +34,22 @@ La gran diferencia está en los **complementos** (Mosquitto, Zigbee2MQTT, ESPHom
 ## 💻 2. El hardware
 
 ### Raspberry Pi
+
 Sigue siendo la puerta de entrada, pero con matices:
+
 * **Pi 3:** se queda corta en cuanto el sistema crece. Mi experiencia: actualizaciones eternas y complementos que no cabían.
 * **Pi 4 / Pi 5:** dan para una instalación normal, **siempre con SSD**. La tarjeta SD es la causa número uno de instalaciones corruptas: Home Assistant escribe constantemente en su base de datos y las SD no aguantan.
 
 Precio real de una Pi 5 con fuente, caja y SSD: no es mucho más barata que un mini PC.
 
 ### Thin clients de segunda mano
+
 La opción "tapada": equipos de empresa como el **HP T630/T620**, Dell Wyse o Fujitsu Futro, que se encuentran por 50–100 € en el mercado de segunda mano. Son x86, silenciosos o sin ventilador, consumen poco y aceptan SSD y más RAM.
 
 El mío lleva desde diciembre moviendo Home Assistant, el addon del inversor, el del BMS y el resto sin inmutarse.
 
 ### Mini PC con Intel N100 / N150
+
 Es **la opción más recomendada en el grupo** desde 2024: mini PCs con Intel N100, N97 o N150, 16 GB de RAM y SSD NVMe, por unos 150–250 €. Consumen unos pocos vatios en reposo y tienen potencia de sobra para HA **y** para varios servicios más. Si vas a usar **Proxmox** o **Frigate** (cámaras con detección de objetos), apunta aquí.
 
 Un aviso del grupo: los mini PCs más baratos de gama inferior (Celeron N4100, J5005) "valen para HA solo, pero son juguetes" en cuanto empiezas a meter más cosas.
@@ -57,16 +61,19 @@ Un aviso del grupo: los mini PCs más baratos de gama inferior (Celeron N4100, J
 **Proxmox VE** es un sistema de virtualización gratuito: instalas Proxmox en la máquina y dentro creas máquinas virtuales (VM) y contenedores ligeros (LXC). Es el tema estrella del canal de Proxmox del grupo.
 
 ### A favor
+
 * **Varios servicios en una máquina:** HA en una VM y, al lado, AdGuard Home, un gestor de contraseñas, Frigate, un servidor de backups… cada uno aislado.
 * **Copias de seguridad de la máquina entera**, con **Proxmox Backup Server (PBS)** en un LXC o en un NAS.
 * **Snapshots:** antes de una actualización arriesgada, haces una instantánea y, si algo sale mal, vuelves atrás en segundos.
 
 ### En contra
+
 * **Una capa más que aprender y mantener.** En el grupo abundan los mensajes del tipo *"me lo he cargado varias veces por novato"*.
 * **Hardware USB** (dongles Zigbee, adaptadores RS485) que hay que **pasar a la VM** (*passthrough*). Funciona, pero es otra cosa que configurar y que puede romperse al reiniciar. Por eso tantos acaban con coordinadores Zigbee **por red**.
 * **Backups en modo stop:** apagan la VM de HA cada noche. Usa el modo *snapshot*.
 
 ### Mi regla
+
 * **Solo vas a correr Home Assistant:** Home Assistant OS **directamente en el hardware**. Es lo que yo tengo en el T630.
 * **Quieres un homelab** (DNS, VPN, NAS, cámaras…): **Proxmox** con HA en una VM, en un mini PC N100 o mejor.
 
@@ -85,6 +92,7 @@ Docker aparece mucho en el grupo, sobre todo para **servicios al lado de HA** (A
 Lo mejor que hice al cambiar de la Pi al T630 fue confiar en las **copias de seguridad de Home Assistant**: instalas HA en el equipo nuevo, en el asistente inicial eliges **restaurar desde copia**, y en unos minutos tienes todo, histórico incluido.
 
 Dos cosas a tener en cuenta:
+
 * Los **dispositivos USB** cambian de ruta. Usa siempre rutas `/dev/serial/by-id/...` en la configuración.
 * Guarda copias **fuera** de la máquina: en un NAS, en la nube (Nabu Casa, Google Drive con un complemento…) o al menos en otro disco.
 

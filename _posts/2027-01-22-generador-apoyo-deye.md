@@ -29,6 +29,7 @@ La recomendación más repetida del grupo es clara: **generador inverter**.
 Algunas marcas venden modelos "preparados para apoyo solar", con **arranque eléctrico** y entrada para **arranque automático** por contacto seco. Si quieres que arranque solo cuando la batería baje, necesitas uno de esos.
 
 ### ¿Qué potencia?
+
 Depende de para qué lo quieres:
 
 * **Solo cargar la batería:** la potencia de carga que quieras **más un margen** del 20–30 %. Para cargar a ~2 kW, un inverter de 2,5–3 kW va holgado.
@@ -59,6 +60,7 @@ En el Deye, la carga desde el generador se controla en dos sitios:
 2. **Programación horaria (*Time of Use*):** en cada franja hay una casilla **Gen**, igual que la de Grid. Así decides **en qué horas** se permite cargar con el generador (por ejemplo, nunca de noche por el ruido).
 
 ### Ajusta la corriente al generador
+
 Si el generador es pequeño, **limita la corriente de carga** para que la suma de carga de batería más consumo de la casa no lo sobrecargue. Recuerda que el Deye **alimenta primero las cargas** y luego carga la batería con lo que sobra: si enciendes el horno mientras carga, la batería recibe menos.
 
 ---

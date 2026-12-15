@@ -50,14 +50,17 @@ Throughout my career I've worked on high-impact projects:
 ## 🧠 Technologies
 
 **Backend**
+
 - Java
 - Spring / Spring Boot
 - REST APIs
 
 **E-commerce**
+
 - Intershop
 
 **Other**
+
 - Git / CI-CD
 - SQL (Oracle, MSSQL)
 - Software architecture

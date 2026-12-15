@@ -32,6 +32,7 @@ Por dentro no hay nada exótico: una tira de LEDs direccionables, un **ESP8266**
 | **Firmware** | WLED SoundReactive |
 
 ### WLED en dos líneas
+
 [WLED](https://github.com/wled/WLED) es un firmware libre para ESP8266 y ESP32 que convierte el microcontrolador en un controlador de tiras LED con interfaz web, app móvil, más de cien efectos y paletas, y **integración nativa con Home Assistant**. No hay que programar nada: se flashea desde el navegador y se configura desde el móvil.
 
 ---
@@ -51,6 +52,7 @@ Mi lámpara usa esa versión antigua para ESP8266. Funciona, pero con limitacion
 * **Sin actualizaciones.** Es un firmware congelado. Para una lámpara que vive en una estantería no es un problema, pero no esperes nuevos efectos.
 
 ### El micrófono
+
 Para entradas analógicas, la documentación del proyecto SoundReactive clasifica los micrófonos más habituales:
 
 | Micrófono | Valoración |
@@ -65,7 +67,9 @@ Dos reglas de cableado: **alimentar el micrófono a 3,3 V, nunca a 5 V**, y llev
 <!-- 📷 FOTO: el interior — ESP8266, micrófono y cableado -->
 
 ### Ajustes de sonido
+
 En **Config → Sound Settings**:
+
 * **Squelch:** el umbral de ruido de fondo. Súbelo hasta que la lámpara se quede quieta en silencio; si está demasiado alto, solo reaccionará a sonidos fuertes.
 * **Gain:** amplificación de la señal. Con micrófono, valores moderados; los valores altos son para entradas de línea, que tienen una señal mucho más débil.
 
@@ -114,7 +118,8 @@ Y si te animas a montar una, ve directamente a un ESP32: el resultado es el mism
 ---
 
 **Fuentes:**
-- [WLED (GitHub)](https://github.com/wled/WLED)
-- [WLED: Audio Reactive (documentación oficial)](https://kno.wled.ge/advanced/audio-reactive/)
-- [WLED SoundReactive: opciones de entrada de audio analógico](https://mm.kno.wled.ge/WLEDSR/Analog-Audio-Input-Options/)
-- [Wiki del fork SoundReactive (atuline/WLED)](https://github.com/atuline/WLED/wiki)
+
+* [WLED (GitHub)](https://github.com/wled/WLED)
+* [WLED: Audio Reactive (documentación oficial)](https://kno.wled.ge/advanced/audio-reactive/)
+* [WLED SoundReactive: opciones de entrada de audio analógico](https://mm.kno.wled.ge/WLEDSR/Analog-Audio-Input-Options/)
+* [Wiki del fork SoundReactive (atuline/WLED)](https://github.com/atuline/WLED/wiki)

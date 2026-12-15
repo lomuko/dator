@@ -22,4 +22,5 @@ I'm currently open to new opportunities as a **Senior Java Developer** or **E-co
 ---
 
 ### Location
+
 📍 Santander, Cantabria (Spain) | Available for remote work.

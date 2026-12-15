@@ -43,24 +43,29 @@ El error clásico es pensar en "las protecciones" como un bloque. Una protecció
 ## ☀️ 2. Zona de paneles (DC alta tensión)
 
 ### Lo mínimo por string
+
 Lo que recomienda la mayoría del grupo, **por cada string** y en sus dos polos (+ y −):
 
 1. **Protección contra sobreintensidad:** un **magnetotérmico de continua** o **fusibles gPV**. Los dos valen. El fusible es más preciso y barato; el magnetotérmico permite además cortar a mano.
 2. **Protector de sobretensiones (SPD) tipo 2 de continua**, con salida a tierra.
 
 ### Los números que importan
+
 * **Tensión:** todo lo de este tramo (magnetotérmico, fusibles, SPD, cable) tiene que ser de **continua** y aguantar **más que la Voc del string**. Lo normal es buscar componentes de **1000 V DC**.
 * **Corriente:** por encima de la Isc del panel con margen. Un panel de ~14 A de Isc pide un magnetotérmico DC de 16–20 A.
 
 ### ❄️ Ojo con el frío
+
 La tensión en vacío (Voc) de un panel **sube cuando hace frío**, aproximadamente un 0,3 % por cada grado por debajo de 25 °C. Un caso real del grupo: 12 paneles de 38,5 V de Voc dan **462 V** sobre el papel, y el inversor admite 500 V. Parece que sobra margen, pero una mañana despejada a −5 °C esos 462 V se convierten en unos **500 V**. Justo en el límite del MPPT.
 
 **Calcula siempre la Voc con la temperatura mínima de tu zona**, no con la de la ficha técnica.
 
 ### Sección de cable
+
 Cable **solar específico** (doble aislamiento, resistente a UV) de **4 o 6 mm²**. Con tiradas de 10–15 m, la diferencia en pérdidas entre 4 y 6 mm² es pequeña (décimas de %), pero son pérdidas durante 25 años y la diferencia de precio es mínima. Mi consejo: **6 mm²**.
 
 ### Los otros enemigos
+
 * **Animales:** una avería real del grupo empezó con gatos bajo los paneles tirando de un cable: SPD fundido y error F23 (fuga en el lado fotovoltaico). Solución: malla metálica perimetral.
 * **SPD baratos:** hay quien ha tenido que cambiar cartuchos de sobretensiones genéricos varias veces tras días de mucha exportación. En protecciones, la marca importa.
 * **Conectores MC4:** crímpalos con la herramienta adecuada y **no mezcles marcas**. Los MC4 "compatibles" de distintos fabricantes son una fuente conocida de calentamientos.
@@ -74,11 +79,13 @@ Cable **solar específico** (doble aislamiento, resistente a UV) de **4 o 6 mm²
 Aquí el peligro no es la tensión (48 V no te electrocuta) sino la **corriente**. Una batería LiFePO₄ de 280 Ah puede soltar **miles de amperios** en un cortocircuito. Eso no salta: **explota**.
 
 ### La protección clave: el fusible
+
 Lo más importante del tramo de batería es un **fusible de alto poder de corte** (tipo **NH** o **clase T**), lo más cerca posible del borne positivo. Es lo único capaz de cortar un cortocircuito real de una batería de litio.
 
 Además, un **magnetotérmico o seccionador DC** para poder desconectar la batería a mano en mantenimiento. Muchas cajas de batería (como las de JK) ya traen uno.
 
 ### Sección de cable
+
 Se dimensiona por la **corriente máxima del inversor**, no por la batería. Un inversor de 6 kW a 48 V puede pedir unos **125 A**: dimensiona para 150 A y no te equivocarás. Referencias del grupo:
 
 * **35 mm²** para tiradas cortas a ~125 A.
@@ -86,9 +93,11 @@ Se dimensiona por la **corriente máxima del inversor**, no por la batería. Un 
 * Cable **siliconado** si puedes: aguanta más temperatura y es más flexible.
 
 ### Menos conexiones = menos problemas
+
 Con estas corrientes, **cada unión es una resistencia que se calienta**. Un consejo repetido en el grupo: usa el mínimo de puntos de conexión entre BMS e inversor, terminales de compresión bien crimpados (con crimpadora hidráulica, no con alicates) y aprieta con dinamométrica.
 
 ### No te olvides de la precarga
+
 Como conté en el [post de baterías](/home-lab/baterias-diy/): antes de cerrar el magnetotérmico de batería, **precarga los condensadores del inversor** a través de una resistencia. El chispazo de conectar en frío castiga contactos y condensadores.
 
 <!-- 📷 FOTO: tramo batería → inversor con fusible y seccionador -->
@@ -98,6 +107,7 @@ Como conté en el [post de baterías](/home-lab/baterias-diy/): antes de cerrar 
 ## 🏠 4. Zona de alterna (red y casa)
 
 ### Esquema básico
+
 Lo que se repite en las instalaciones del grupo con un Deye conectado a red:
 
 * **Entrada GRID (de la red):** magnetotérmico + diferencial.
@@ -105,6 +115,7 @@ Lo que se repite en las instalaciones del grupo con un Deye conectado a red:
 * **Junto al IGA:** protector de **sobretensiones permanentes y transitorias**. Cuesta poco y protege toda la casa, no solo la solar.
 
 ### Sección y magnetotérmicos
+
 La sección manda sobre el magnetotérmico, nunca al revés:
 
 | Sección | Magnetotérmico máximo orientativo |
@@ -115,6 +126,7 @@ La sección manda sobre el magnetotérmico, nunca al revés:
 Un **C40 sobre cable de 6 mm²** es un error típico: el cable se quemaría antes de que saltara el magnetotérmico. Y si tu inversor es de 6 kW o más, la salida LOAD pide **10 mm²**.
 
 ### El diferencial que salta (el gran clásico)
+
 Si hay una queja recurrente en el grupo es esta: *"me salta el diferencial al amanecer / al atardecer / cuando llueve / cuando limpio los paneles"*. Las causas habituales:
 
 1. **Fugas acumuladas.** Cuando el inversor alimenta toda la casa, su diferencial "ve" la suma de las pequeñas fugas de todos los electrodomésticos. Cinco circuitos con 10 mA de fuga cada uno son 50 mA, y un diferencial de 30 mA salta.
@@ -136,11 +148,13 @@ Los **tipo B** se piden para cargadores de coche eléctrico, y hay inversores si
 ## 🌍 5. La toma de tierra
 
 ### Paneles y estructura
+
 * Todas las **partes metálicas** (marcos de los paneles, estructura) van a tierra.
 * Usa **los agujeros que el fabricante marca con el símbolo de tierra** en cada marco. No te fíes del contacto con la estructura de aluminio: con el tiempo se forma una capa de óxido que aísla.
 * Los SPD de continua descargan a esa misma tierra.
 
 ### ¿Una pica o varias?
+
 Debate eterno del grupo. Lo que está claro:
 
 * La tierra tiene que ser **buena de verdad**, medida con telurómetro (la normativa de vivienda pide valores bajos, del orden de decenas de ohmios como máximo, y se recomiendan mucho menores).
@@ -148,6 +162,7 @@ Debate eterno del grupo. Lo que está claro:
 * Lo habitual en instalaciones conectadas a red es **usar la tierra de la vivienda** para todo, siempre que sea buena.
 
 ### Neutro en modo isla
+
 Este es un detalle que poca gente conoce. Si tu inversor híbrido **sigue dando luz cuando se va la red** (modo backup/isla), en ese momento la casa queda desconectada del neutro de la compañía, que es el que está unido a tierra en el transformador. Sin esa unión, **el diferencial no detecta las fugas**: puedes tener una carcasa en tensión y que no salte nada.
 
 La solución que se usa en el grupo es un **contactor que une neutro y tierra solo cuando el inversor está en isla**, y los separa al volver la red. En los Deye se puede gobernar con la salida ATS del inversor (según el modelo, hay que activarla en la configuración avanzada).
@@ -172,23 +187,26 @@ Si usas las salidas del inversor (o relés domóticos) para mover **contactores*
 ## ✅ Checklist resumen
 
 **Paneles (por string, + y −):**
-- [ ] Magnetotérmico DC o fusible gPV (≥ Isc con margen, ≥ Voc en frío)
-- [ ] SPD tipo 2 DC a tierra
-- [ ] Cable solar de 6 mm²
-- [ ] Marcos y estructura a tierra por los puntos marcados
+
+* [ ] Magnetotérmico DC o fusible gPV (≥ Isc con margen, ≥ Voc en frío)
+* [ ] SPD tipo 2 DC a tierra
+* [ ] Cable solar de 6 mm²
+* [ ] Marcos y estructura a tierra por los puntos marcados
 
 **Batería:**
-- [ ] Fusible NH / clase T junto al positivo
-- [ ] Seccionador o magnetotérmico DC
-- [ ] Sección dimensionada por la corriente máxima del inversor
-- [ ] Sistema de precarga
+
+* [ ] Fusible NH / clase T junto al positivo
+* [ ] Seccionador o magnetotérmico DC
+* [ ] Sección dimensionada por la corriente máxima del inversor
+* [ ] Sistema de precarga
 
 **Alterna:**
-- [ ] Magnetotérmico + diferencial en GRID y en LOAD
-- [ ] Secciones coherentes con los magnetotérmicos
-- [ ] Sobretensiones permanentes y transitorias junto al IGA
-- [ ] Diferenciales superinmunizados y selectividad bien pensada
-- [ ] Puesta a tierra del neutro en modo isla (si trabajas en isla)
+
+* [ ] Magnetotérmico + diferencial en GRID y en LOAD
+* [ ] Secciones coherentes con los magnetotérmicos
+* [ ] Sobretensiones permanentes y transitorias junto al IGA
+* [ ] Diferenciales superinmunizados y selectividad bien pensada
+* [ ] Puesta a tierra del neutro en modo isla (si trabajas en isla)
 
 ---
 

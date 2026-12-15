@@ -30,15 +30,18 @@ With more than 15 years of experience, I've built and optimized e-commerce platf
 ## 🚀 Selected experience
 
 ### Independent Engineering & Java Refresh
+
 *May 2024 – Present*
 
 After years of consulting for major retailers, I'm in a phase of technical evolution:
+
 * **Modern Java:** Implementing current architectures with **Java 17/21** and **Spring Boot 3**.
 * **Applied IoT (Home Lab):** End-to-end design of an energy ecosystem with **5.28 kWp of solar power** and DIY storage.
 * **Automation:** Programming control logic in **Home Assistant** (YAML, Python) for smart energy management.
-    * *More details in my [Home Lab](/home-lab/) section (in Spanish)*.
+  * *More details in my [Home Lab](/home-lab/) section (in Spanish)*.
 
 ### Freelance Java & Intershop Consultant (Valtech / Wunderman Thompson)
+
 *November 2020 – May 2024*
 
 * Development and maintenance of platforms for **top-tier European retailers**.
@@ -46,6 +49,7 @@ After years of consulting for major retailers, I'm in a phase of technical evolu
 * **Solr search** optimization and **Oracle/MSSQL** query tuning for high-concurrency environments.
 
 ### Java & Intershop Consultant (Incentro)
+
 *July 2013 – November 2020*
 
 * Technical leadership in critical **Intershop (7.5 → 7.9)** migrations for clients such as **G-Star RAW** and **Wolters Kluwer NL**.
@@ -53,6 +57,7 @@ After years of consulting for major retailers, I'm in a phase of technical evolu
 * Management of complex replication flows, massive catalogs and promotions.
 
 ### Earlier career (2007 - 2013)
+
 * **C# Developer (Santander Town Hall):** Web applications in .NET and WCF.
 * **Java Analyst (Mutua Madrileña):** Maintenance of J2EE systems with Spring and Hibernate.
 * **Junior Developer (Indra):** Development of insurance platforms with Struts and Ajax.
@@ -75,5 +80,6 @@ After years of consulting for major retailers, I'm in a phase of technical evolu
 ---
 
 ### Shall we talk?
+
 If you need a senior profile able to cover everything from the backend to data architecture:
 [See automation projects (ES)](/home-lab/){: .btn .btn--info} [Get in touch](/en/contact/){: .btn .btn--primary}

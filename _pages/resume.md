@@ -28,15 +28,18 @@ Con más de 15 años de experiencia, he construido y optimizado plataformas de c
 ## 🚀 Experiencia Destacada
 
 ### Independent Engineering & Java Refresh
+
 *Mayo 2024 – Actualidad*
 
 Tras años en consultoría para grandes retailers, me encuentro en una fase de evolución técnica:
+
 * **Modern Java:** Implementación de arquitecturas actuales con **Java 17/21** y **Spring Boot 3**.
 * **Applied IoT (Home Lab):** Diseño integral de un ecosistema energético con **5,28 kWp de potencia solar** y almacenamiento DIY.
 * **Automatización:** Programación de lógica de control en **Home Assistant** (YAML, Python) para la gestión inteligente de consumos.
-    * *Más detalles en mi sección [Home Lab](/home-lab/)*.
+  * *Más detalles en mi sección [Home Lab](/home-lab/)*.
 
 ### Freelance Java & Intershop Consultant (Valtech / Wunderman Thompson)
+
 *Noviembre 2020 – Mayo 2024*
 
 * Desarrollo y mantenimiento de plataformas para **retailers europeos de primer nivel**.
@@ -44,6 +47,7 @@ Tras años en consultoría para grandes retailers, me encuentro en una fase de e
 * Optimización de **Solr Search** y tuning de consultas **Oracle/MSSQL** para entornos de alta concurrencia.
 
 ### Java & Intershop Consultant (Incentro)
+
 *Julio 2013 – Noviembre 2020*
 
 * Liderazgo técnico en migraciones críticas de **Intershop (7.5 → 7.9)** para clientes como **G-Star RAW** y **Wolters Kluwer NL**.
@@ -51,6 +55,7 @@ Tras años en consultoría para grandes retailers, me encuentro en una fase de e
 * Gestión de flujos complejos de replicación, catálogos masivos y promociones.
 
 ### Etapa Anterior (2007 - 2013)
+
 * **C# Developer (Ayuntamiento de Santander):** Aplicaciones web en .NET y WCF.
 * **Analista Java (Mutua Madrileña):** Mantenimiento de sistemas J2EE con Spring y Hibernate.
 * **Junior Developer (Indra):** Desarrollo de plataformas de seguros con Struts y Ajax.
@@ -73,5 +78,6 @@ Tras años en consultoría para grandes retailers, me encuentro en una fase de e
 ---
 
 ### ¿Hablamos?
+
 Si necesitas un perfil senior capaz de gestionar desde el backend hasta la arquitectura del dato:
 [Ver Proyectos de Automatización](/home-lab/){: .btn .btn--info} [Contactar ahora](/contact/){: .btn .btn--primary}

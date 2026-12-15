@@ -40,6 +40,7 @@ jobs:
             *.md
             _posts/**/*.md
             _pages/**/*.md
+            _home-lab/**/*.md
 
   # Build job
   build:

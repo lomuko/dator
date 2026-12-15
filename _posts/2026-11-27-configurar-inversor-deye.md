@@ -36,7 +36,9 @@ La decisión importante es **qué cuelgas de LOAD**. Mucha gente del grupo pone 
 Lo que no cuelgue de LOAD (por ejemplo, un cargador de coche de 7 kW) se queda en el lado de GRID: funciona con red, pero no en un apagón.
 
 ### El puerto GEN, tres en uno
+
 En la configuración del puerto GEN eliges para qué lo usas:
+
 * **Entrada de generador:** para cargar la batería y alimentar la casa con un grupo electrógeno (lo cuento en el [post del generador](/energia-solar/generador-apoyo-deye/)).
 * **Entrada de microinversores:** para aprovechar una instalación antigua de microinversores o un inversor de red (*AC coupling*). El Deye la gestiona como producción solar.
 * **Salida de carga inteligente** (*Smart Load*): una salida que se activa solo cuando sobra energía. Útil para un termo o una bomba.
@@ -48,6 +50,7 @@ En la configuración del puerto GEN eliges para qué lo usas:
 Para saber cuánto consumes de la red, el Deye necesita una **pinza amperimétrica (CT)** o un **medidor** (los Chint de carril DIN son los habituales). Sin ella, no puede hacer vertido cero ni saber el consumo de la casa.
 
 Errores típicos del grupo:
+
 * **La pinza tiene que abrazar la fase de entrada desde el contador**, antes de cualquier derivación. Si la pones después de una derivación (por ejemplo, la del cargador del coche), el Deye no verá ese consumo.
 * **La flecha de la pinza** tiene que apuntar en la dirección correcta (normalmente, hacia el inversor). Si está al revés, verás que "vierte" cuando consumes.
 * **Alejarla mucho** del inversor alargando el cable da lecturas raras. Un compañero la movió 13 metros para meter un cargador de coche y empezó a tener problemas. Para distancias largas, mejor un **medidor por RS485**.
@@ -65,6 +68,7 @@ En el menú de modo de trabajo del sistema (*System Work Mode*) hay tres opcione
 | **Zero Export to CT** | Produce lo que consume toda la casa, medido con la pinza | **El más habitual**: casa en GRID y/o LOAD con pinza |
 
 Y dos ajustes que lo acompañan:
+
 * **Solar Export / Max Sell Power:** si permites verter excedentes a la red y cuántos vatios como máximo. Con **autoconsumo sin excedentes**, desactívalo (la normativa exige antivertido; lo cuento en el [post de legalización](/home-lab/legalizacion/)).
 * **Energy Pattern:** *Battery First* (lo que sobra de los paneles va primero a la batería) o *Load First* (primero a las cargas, y lo que sobra a la batería). Con batería, lo normal es *Load First*.
 
@@ -103,6 +107,7 @@ En invierno, si mañana va a hacer mal día, puedes marcar **Grid** en la franja
 En el menú de batería (*Battery Setting*):
 
 ### Tipo de control
+
 * **Lithium:** el Deye habla con el BMS (por **CAN**, normalmente con protocolo compatible Pylontech). Es lo recomendado: el inversor sabe el SOC real, los límites de corriente y las alarmas del BMS.
 * **Use Batt V:** trabaja por tensión, sin comunicación.
 * **Use Batt %:** trabaja por porcentaje estimado. El menos fiable.
@@ -112,11 +117,13 @@ En el grupo hay un debate eterno entre trabajar **por voltaje** o **por comunica
 Para conectar un JK BMS al Deye por CAN, en el JK se elige el protocolo compatible (Pylontech de baja tensión) y se usa un cable con los pines de CAN correctos en los dos extremos. Si además quieres leer el inversor desde Home Assistant por el mismo conector, mira el [cable en Y que uso yo](/home-lab/home-assistant-rs485/).
 
 ### Límites
+
 * **Corriente máxima de carga y descarga:** no más de lo que permita el BMS (y la sección de los cables).
 * **Shutdown / Low Batt / Restart:** a qué nivel se apaga, a cuál avisa de batería baja y a cuál vuelve a arrancar. Si el nivel de *Restart* está muy alto, en aislada te puedes quedar **sin luz hasta que el sol suba la batería** a ese nivel, aunque ya haya algo de carga. Es una consulta frecuente en el grupo.
 * **Activate Battery:** intenta "despertar" una batería que el BMS ha cortado por tensión demasiado baja. Útil para recuperarla tras una descarga profunda.
 
 ### El problema de la flotación con JK por CAN
+
 Un problema reportado varias veces con **Deye + JK por CAN conectado a red**: tras llegar a la tensión de carga, el inversor entra en flotación y la batería va **perdiendo SOC lentamente durante la tarde**, aunque haya sol. Las soluciones que se comentan pasan por revisar los parámetros de carga y flotación del BMS, y en algún caso trabajar por tensión. Si te pasa, en el tema *JK BMS* del grupo hay muchas vueltas a este asunto.
 
 ---
