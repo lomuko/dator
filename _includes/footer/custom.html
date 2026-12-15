@@ -1,0 +1,32 @@
+{%- comment -%} Botón accesible para copiar bloques de código en artículos y páginas. {%- endcomment -%}
+<script>
+(function () {
+  if (!navigator.clipboard) return;
+  var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var lblCopy = isEn ? 'Copy' : 'Copiar';
+  var lblCopied = isEn ? 'Copied' : 'Copiado';
+  var blocks = document.querySelectorAll('.page__content div.highlighter-rouge, .page__content > pre');
+  blocks.forEach(function (block) {
+    if (block.querySelector('.code-copy-btn')) return;
+    var code = block.querySelector('code');
+    if (!code) return;
+    block.classList.add('code-copy-wrap');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = lblCopy;
+    btn.setAttribute('aria-label', lblCopy);
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.innerText).then(function () {
+        btn.textContent = lblCopied;
+        btn.classList.add('is-copied');
+        setTimeout(function () {
+          btn.textContent = lblCopy;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      });
+    });
+    block.appendChild(btn);
+  });
+})();
+</script>

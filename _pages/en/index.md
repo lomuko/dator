@@ -12,6 +12,11 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/header.jpg
+  actions:
+    - label: "View resume"
+      url: "/en/resume/"
+    - label: "Solar data"
+      url: "/en/solar-data/"
 ---
 
 ## 👋 Hi, I'm David
@@ -49,21 +54,7 @@ Throughout my career I've worked on high-impact projects:
 
 ## 🧠 Technologies
 
-**Backend**
-
-- Java
-- Spring / Spring Boot
-- REST APIs
-
-**E-commerce**
-
-- Intershop
-
-**Other**
-
-- Git / CI-CD
-- SQL (Oracle, MSSQL)
-- Software architecture
+{% include tech-stack.html lang="en" %}
 
 ---
 

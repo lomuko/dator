@@ -10,6 +10,11 @@ header:
   overlay_color: "#000"
   overlay_filter: "0.5"
   overlay_image: /assets/images/header.jpg
+  actions:
+    - label: "Ver trayectoria / CV"
+      url: "/resume/"
+    - label: "Serie Solar Home"
+      url: "/home-lab/"
 ---
 
 ## 👋 Hola, soy David
@@ -47,21 +52,7 @@ Durante mi carrera he trabajado en proyectos de alto impacto:
 
 ## 🧠 Tecnologías
 
-**Backend**
-
-- Java
-- Spring / Spring Boot
-- REST APIs
-
-**E-commerce**
-
-- Intershop
-
-**Otros**
-
-- Git / CI-CD
-- SQL (Oracle, MSSQL)
-- Arquitectura de software
+{% include tech-stack.html lang="es" %}
 
 ---
 

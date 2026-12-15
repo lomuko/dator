@@ -13,6 +13,7 @@ excerpt: "Paneles, batería LiFePO₄, inversor híbrido y estructura del porche
 toc: true
 toc_sticky: true
 slug: price
+order: 5
 ---
 
 ## 💸 Coste real del proyecto

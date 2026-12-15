@@ -22,7 +22,7 @@ home_lab_nav:
     children:
       - title: "1. Arquitectura del proyecto"
         url: /home-lab/design-arquitecture/
-      - title: "2. Seleccion de hardware"
+      - title: "2. Selección de hardware"
         url: /home-lab/hardware-selection/
       - title: "3. Home Assistant"
         url: /home-lab/home-assistant/

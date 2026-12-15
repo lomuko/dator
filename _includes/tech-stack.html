@@ -1,0 +1,56 @@
+{%- comment -%} Grid de tecnologías para la portada (ES / EN). Uso: {% include tech-stack.html lang="es" %} {%- endcomment -%}
+{%- if include.lang == "en" -%}
+<div class="tech-grid">
+  <div class="tech-card">
+    <p class="tech-card__title">Backend</p>
+    <ul class="tech-card__tags">
+      <li>Java 17 / 21</li>
+      <li>Spring / Spring Boot 3</li>
+      <li>REST APIs</li>
+    </ul>
+  </div>
+  <div class="tech-card">
+    <p class="tech-card__title">E-commerce</p>
+    <ul class="tech-card__tags">
+      <li>Intershop</li>
+      <li>Solr Search</li>
+      <li>High availability</li>
+    </ul>
+  </div>
+  <div class="tech-card">
+    <p class="tech-card__title">Data &amp; DevOps</p>
+    <ul class="tech-card__tags">
+      <li>Git / CI-CD</li>
+      <li>SQL (Oracle, MSSQL)</li>
+      <li>Software architecture</li>
+    </ul>
+  </div>
+</div>
+{%- else -%}
+<div class="tech-grid">
+  <div class="tech-card">
+    <p class="tech-card__title">Backend</p>
+    <ul class="tech-card__tags">
+      <li>Java 17 / 21</li>
+      <li>Spring / Spring Boot 3</li>
+      <li>REST APIs</li>
+    </ul>
+  </div>
+  <div class="tech-card">
+    <p class="tech-card__title">E-commerce</p>
+    <ul class="tech-card__tags">
+      <li>Intershop</li>
+      <li>Solr</li>
+      <li>Alta disponibilidad</li>
+    </ul>
+  </div>
+  <div class="tech-card">
+    <p class="tech-card__title">Otros</p>
+    <ul class="tech-card__tags">
+      <li>Git / CI-CD</li>
+      <li>SQL (Oracle, MSSQL)</li>
+      <li>Arquitectura de software</li>
+    </ul>
+  </div>
+</div>
+{%- endif -%}

@@ -1,0 +1,43 @@
+{%- comment -%} Paginación automática anterior/siguiente para los capítulos de la serie Solar Home-Lab. {%- endcomment -%}
+{%- if page.collection == 'home-lab' and page.url != '/home-lab/' -%}
+  {%- assign chapters = site.home-lab | where_exp: "d", "d.url != '/home-lab/'" | sort: "order" -%}
+  {%- assign prev_chapter = nil -%}
+  {%- assign next_chapter = nil -%}
+  {%- for ch in chapters -%}
+    {%- if ch.url == page.url -%}
+      {%- assign prev_index = forloop.index0 | minus: 1 -%}
+      {%- assign next_index = forloop.index0 | plus: 1 -%}
+      {%- if prev_index >= 0 -%}{%- assign prev_chapter = chapters[prev_index] -%}{%- endif -%}
+      {%- if next_index < chapters.size -%}{%- assign next_chapter = chapters[next_index] -%}{%- endif -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if prev_chapter or next_chapter -%}
+<nav class="homelab-pager" aria-label="Navegación entre capítulos de Solar Home">
+  <div class="homelab-pager__grid">
+    {%- if prev_chapter -%}
+    <a class="homelab-pager__link homelab-pager__link--prev" href="{{ prev_chapter.url | relative_url }}">
+      <span class="homelab-pager__label">&larr; Capítulo anterior</span>
+      <span class="homelab-pager__title">{{ prev_chapter.title }}</span>
+    </a>
+    {%- else -%}
+    <a class="homelab-pager__link homelab-pager__link--prev" href="{{ '/home-lab/' | relative_url }}">
+      <span class="homelab-pager__label">&larr; Índice de la serie</span>
+      <span class="homelab-pager__title">Solar Home-Lab</span>
+    </a>
+    {%- endif -%}
+    {%- if next_chapter -%}
+    <a class="homelab-pager__link homelab-pager__link--next" href="{{ next_chapter.url | relative_url }}">
+      <span class="homelab-pager__label">Siguiente capítulo &rarr;</span>
+      <span class="homelab-pager__title">{{ next_chapter.title }}</span>
+    </a>
+    {%- else -%}
+    <a class="homelab-pager__link homelab-pager__link--next" href="{{ '/solar-data/' | relative_url }}">
+      <span class="homelab-pager__label">Ver datos en vivo &rarr;</span>
+      <span class="homelab-pager__title">Mi porche solar en datos</span>
+    </a>
+    {%- endif -%}
+  </div>
+</nav>
+  {%- endif -%}
+{%- endif -%}
