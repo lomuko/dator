@@ -13,7 +13,7 @@ I'm currently open to new opportunities as a **Senior Java Developer** or **E-co
 
 ![David Tortajada](/assets/images/me.jpg)
 
-### Ways to reach me
+## Ways to reach me
 
 * **LinkedIn:** [linkedin.com/in/davidtor](https://www.linkedin.com/in/davidtor) (I reply fastest here).
 * **Email:** [mail@davidtor.es](mailto:mail@davidtor.es)
@@ -21,6 +21,6 @@ I'm currently open to new opportunities as a **Senior Java Developer** or **E-co
 
 ---
 
-### Location
+## Location
 
 📍 Santander, Cantabria (Spain) | Available for remote work.
