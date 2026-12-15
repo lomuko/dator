@@ -17,7 +17,7 @@ Cada `push` o `pull_request` sobre `master` ejecuta el workflow [.github/workflo
 * **1. Lint (`lint`):** validación de sintaxis Markdown (`markdownlint-cli2` con `.markdownlint.json`), YAML (`_config.yml`, `_data/`, `.github/`) y JSON (`assets/cv/`, `.markdownlint.json`).
 * **2. Seguridad (`security`):** escaneo de secretos con **Gitleaks**, permisos de mínimo privilegio (`contents: read` global; `pages: write` e `id-token: write` solo en `deploy`) y actualizaciones automáticas con **Dependabot** (`.github/dependabot.yml`).
 * **3. Compilación y QA de enlaces (`build`):** compilación de producción (`JEKYLL_ENV=production`) y comprobación de enlaces internos e imágenes en `_site/` con **Lychee** (`--offline`).
-* **4. Despliegue (`deploy`):** publicación en GitHub Pages únicamente en `push` a `master` o `workflow_dispatch` si todas las fases anteriores pasan.
+* **4. Despliegue (`deploy`):** publicación en GitHub Pages en `push` a `master`, ejecución manual (`workflow_dispatch`) o de forma programada cada lunes (`schedule`) para publicar posts con fecha futura.
 
 ## Desarrollo local
 

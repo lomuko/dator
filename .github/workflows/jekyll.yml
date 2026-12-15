@@ -6,6 +6,9 @@ on:
     branches: ["master"]
   pull_request:
     branches: ["master"]
+  schedule:
+    # Lunes a las 01:00 UTC (02:00 CET invierno / 03:00 CEST verano en España)
+    - cron: '0 1 * * 1'
   workflow_dispatch:
 
 # Least-privilege default permissions; write permissions are scoped to the deploy job only
