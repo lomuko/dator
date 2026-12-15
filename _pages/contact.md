@@ -11,7 +11,7 @@ Actualmente estoy abierto a nuevas oportunidades como **Senior Java Developer** 
 
 ![David Tortajada](/assets/images/me.jpg)
 
-### Canales de comunicación
+## Canales de comunicación
 
 * **LinkedIn:** [linkedin.com/in/davidtor](https://www.linkedin.com/in/davidtor) (Respondo rápido por aquí).
 * **Email:** [mail@davidtor.es](mailto:mail@davidtor.es)
@@ -19,12 +19,12 @@ Actualmente estoy abierto a nuevas oportunidades como **Senior Java Developer** 
 
 ---
 
-### ¿Necesitas una web o una app a medida?
+## ¿Necesitas una web o una app a medida?
 
 Para proyectos de desarrollo web y aplicaciones a medida para empresas, mira [Mareaweb](https://mareaweb.es).
 
 ---
 
-### Ubicación
+## Ubicación
 
 📍 Santander, Cantabria (España) | Disponible para trabajo en remoto.

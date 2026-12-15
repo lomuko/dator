@@ -68,7 +68,7 @@ Development and ongoing maintenance of platforms for high-profile international 
 ## 🛠️ Skills by period
 
 | Period | Main specialization | Key technologies |
-|:---|:---|:---|
+| :--- | :--- | :--- |
 | **2020 - 2024** | Freelance e-commerce | Java, Intershop, Solr, Cloud |
 | **2013 - 2020** | Senior consulting | Intershop, Oracle, DevOps, Agile |
 | **2007 - 2012** | Java EE development | Spring, Hibernate, Struts, SQL |

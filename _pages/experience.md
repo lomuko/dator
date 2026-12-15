@@ -66,7 +66,7 @@ Desarrollo y mantenimiento evolutivo de plataformas para clientes internacionale
 ## 🛠️ Resumen de Competencias por Etapa
 
 | Periodo | Especialización Principal | Tecnologías Clave |
-|:---|:---|:---|
+| :--- | :--- | :--- |
 | **2020 - 2024** | E-commerce Freelance | Java, Intershop, Solr, Cloud |
 | **2013 - 2020** | Consultoría Senior | Intershop, Oracle, DevOps, Agile |
 | **2007 - 2012** | Desarrollo Java EE | Spring, Hibernate, Struts, SQL |
