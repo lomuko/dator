@@ -1,27 +1,35 @@
-# Minimal Mistakes remote theme starter
+# davidtor.es
 
-Click [**Use this template**](https://github.com/mmistakes/mm-github-pages-starter/generate) button above for the quickest method of getting started with the [Minimal Mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes).
+[![Deploy Jekyll site to Pages](https://github.com/lomuko/dator/actions/workflows/jekyll.yml/badge.svg)](https://github.com/lomuko/dator/actions/workflows/jekyll.yml)
 
-Contains basic configuration to get you a site with:
+Código fuente de mi web personal y blog técnico ([davidtor.es](https://davidtor.es)), construida con **Jekyll** y el tema **Minimal Mistakes**, desplegada en **GitHub Pages**.
 
-- Sample posts.
-- Sample top navigation.
-- Sample author sidebar with social links.
-- Sample footer links.
-- Paginated home page.
-- Archive pages for posts grouped by year, category, and tag.
-- Sample about page.
-- Sample 404 page.
-- Site wide search.
+## Contenido
 
-Replace sample content with your own and [configure as necessary](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
+* **Perfil profesional (ES / EN):** experiencia, trayectoria y CV descargable.
+* **Blog técnico:** artículos sobre energía solar, domótica con Home Assistant, programación e inteligencia artificial.
+* **Serie Solar Home (`_home-lab/`):** documentación paso a paso de mi instalación solar de 5,28 kWp con baterías LiFePO₄ DIY y [panel de datos reales](/solar-data/).
 
----
+## Pipeline QA y DevSecOps
 
-## Troubleshooting
+Cada `push` o `pull_request` sobre `master` ejecuta el workflow [.github/workflows/jekyll.yml](.github/workflows/jekyll.yml) con los siguientes controles antes de desplegar:
 
-If you have a question about using Jekyll, start a discussion on the [Jekyll Forum](https://talk.jekyllrb.com/) or [StackOverflow](https://stackoverflow.com/questions/tagged/jekyll). Other resources:
+* **1. Lint (`lint`):** validación de sintaxis Markdown (`markdownlint-cli2` con `.markdownlint.json`), YAML (`_config.yml`, `_data/`, `.github/`) y JSON (`assets/cv/`, `.markdownlint.json`).
+* **2. Seguridad (`security`):** escaneo de secretos con **Gitleaks**, permisos de mínimo privilegio (`contents: read` global; `pages: write` e `id-token: write` solo en `deploy`) y actualizaciones automáticas con **Dependabot** (`.github/dependabot.yml`).
+* **3. Compilación y QA de enlaces (`build`):** compilación de producción (`JEKYLL_ENV=production`) y comprobación de enlaces internos e imágenes en `_site/` con **Lychee** (`--offline`).
+* **4. Despliegue (`deploy`):** publicación en GitHub Pages únicamente en `push` a `master` o `workflow_dispatch` si todas las fases anteriores pasan.
 
-- [Ruby 101](https://jekyllrb.com/docs/ruby-101/)
-- [Setting up a Jekyll site with GitHub Pages](https://jekyllrb.com/docs/github-pages/)
-- [Configuring GitHub Metadata](https://github.com/jekyll/github-metadata/blob/master/docs/configuration.md#configuration) to work properly when developing locally and avoid `No GitHub API authentication could be found. Some fields may be missing or have incorrect data.` warnings.
+## Desarrollo local
+
+Requisitos: Ruby 3.4+ y Bundler.
+
+```bash
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+Para ejecutar la validación de Markdown en local:
+
+```bash
+npx markdownlint-cli2 "*.md" "_posts/**/*.md" "_pages/**/*.md" "_home-lab/**/*.md"
+```
